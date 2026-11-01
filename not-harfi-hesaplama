@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+int main() {
+	int not;
+	
+	printf("Notunuzu giriniz:   ");scanf("%d",&not);
+	
+	
+	if(not>=90){
+		printf("AA");
+	}
+	else if(not>=80){
+		printf("BA");
+	}
+	else if(not>=70){
+		printf("BB");
+    }
+	else if(not>=60){
+		printf("CC");
+	}
+    else{
+		printf("FF");
+	}
+	
+	return 0;
+
+}
+
+
