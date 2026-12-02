@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void yukle(int *bakiye,int tutar,int hediyeYuzdesi)     //*bakiye değişkeni değer tutuyor.
+{
+	int hediyeMiktari;
+	hediyeMiktari=tutar*hediyeYuzdesi/100;            //Hediye eklenecek para.
+	*bakiye=*bakiye+tutar+hediyeMiktari;      //Yüklenen tutarı bakiyeye ekleyen komut.
+}
+
+
+void kurusYazim(int kurus)      //Para miktarını istenen şekilde yazdıran fonksiyon.
+{
+    int tl,krs;
+    tl=kurus/100;
+	krs=kurus%100;
+	
+	printf("Paraniz -> %d,%02d\n",tl,krs);
+}
+
+
+
+int main() {
+	int ogno,d1,d2,d3,komisyon,limit,hediye,bakiye=0,tutar,komisyonMiktari,gunlukHarcama=0;
+	char komut;
+	printf("Ogrenci numaranizi giriniz ->  ");
+	scanf("%d",&ogno);
+	
+	d1=ogno%10;
+	d2 =(ogno/10)%10;
+    d3 =(ogno/100)%10;
+    
+    komisyon=(d1%5)+1;
+    limit=100+50*(d2%4);
+    hediye=(d3%3)+1;
+    
+    do{
+    	printf("Yukleme yapmak icin 'y'\nHarcama yapmak icin 'h'\nBakiyenizi gormek icin 'b'\nGunu bitirmek icin 'g'\nCıkmak icin 'c'\ntuslayiniz ->  ");
+    	scanf(" %c",&komut);
+    	if(komut=='y')
+    	{
+    	printf("Yuklenecek miktari giriniz ->  ");
+    	scanf("%d",&tutar);
+        yukle(&bakiye,tutar,hediye);
+        kurusYazim(bakiye);
+    }
+    	if(komut=='h')
+    	{
+    	printf("Harcanacak miktari giriniz ->  ");
+    	scanf("%d",&tutar);
+		komisyonMiktari=tutar*komisyon/100;
+		bakiye=bakiye-komisyonMiktari-tutar;
+		gunlukHarcama=gunlukHarcama+tutar+komisyonMiktari;
+		kurusYazim(bakiye);
+    }
+    	if(komut=='g')
+        {
+        	printf("Gunluk harcamaniz: ");
+            kurusYazim(gunlukHarcama);
+            printf("--GUN SONU--\n");
+        	gunlukHarcama=gunlukHarcama*0;
+	}
+	
+	    if(komut=='b')
+	    {
+	    	kurusYazim(bakiye);
+		}
+			
+	} while(komut!='c');
+    
+	
+	return 0;
+}
